@@ -3,3 +3,43 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+
+landing:
+    path: /
+    controller: App\Controller\AuthController::landing
+
+login:
+    path: /login
+    controller: App\Controller\AuthController::login
+
+signup:
+    path: /signup
+    controller: App\Controller\AuthController::signup
+    methods: [GET, POST]
+
+logout:
+    path: /logout
+    controller: App\Controller\AuthController::logout
+
+dashboard:
+    path: /dashboard
+    controller: App\Controller\DashboardController::index
+
+tickets_list:
+    path: /tickets
+    controller: App\Controller\TicketController::list
+
+tickets_new:
+    path: /tickets/new
+    controller: App\Controller\TicketController::new
+    methods: [GET, POST]
+
+tickets_edit:
+    path: /tickets/edit/{id}
+    controller: App\Controller\TicketController::edit
+    methods: [GET, POST]
+
+tickets_delete:
+    path: /tickets/delete/{id}
+    controller: App\Controller\TicketController::delete
+    methods: [POST]

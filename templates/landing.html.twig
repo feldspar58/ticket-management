@@ -1,0 +1,512 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Welcome to TicketFlow{% endblock %}
+
+{% block body %}
+<div class="landing-wrapper">
+    {# Navigation #}
+    <nav class="landing-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="/feldspar.png" alt="feldspar logo" class="brand-logo" />
+                <span class="brand-name">TicketFlow</span>
+            </div>
+            <div class="nav-buttons">
+                <a href="{{ path('login') }}" class="btn-login">Login</a>
+                <a href="{{ path('signup') }}" class="btn-get-started">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    {# Hero Section #}
+    <section class="hero-section">
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Welcome to <span class="highlight">TicketFlow</span>
+                </h1>
+                <p class="hero-description">
+                    Manage your tickets efficiently and effortlessly. Streamline your workflow, 
+                    track progress, and collaborate seamlessly with your team.
+                </p>
+                <div class="hero-buttons">
+                    <a href="{{ path('signup') }}" class="btn-primary-large">
+                        Get Started Free
+                    </a>
+                    <a href="{{ path('login') }}" class="btn-secondary-large">
+                        Login to Dashboard
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img
+                    src="https://img.freepik.com/free-vector/people-having-online-conference-call-laptop-screen_74855-5223.jpg"
+                    alt="Ticket Management Illustration"
+                    class="hero-img"
+                />
+            </div>
+        </div>
+
+        {# Wave #}
+        <div class="wave-container">
+            <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+                <path 
+                    fill="#ffffff" 
+                    d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,58.7C960,64,1056,64,1152,58.7C1248,53,1344,43,1392,37.3L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"
+                ></path>
+            </svg>
+        </div>
+    </section>
+
+    {# Features Section #}
+    <section class="features-section">
+        <div class="features-container">
+            <h2 class="section-title">Why Choose TicketFlow?</h2>
+            <p class="section-subtitle">Everything you need to manage tickets in one place</p>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Real-time Tracking</h3>
+                    <p class="feature-description">Monitor all your tickets in real-time with our intuitive dashboard. Stay updated on every status change instantly.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">Create, update, and resolve tickets in seconds. Our streamlined interface ensures maximum productivity.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-description">Your data is safe with us. Secure authentication and encrypted storage keep your information protected.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Fully Responsive</h3>
+                    <p class="feature-description">Access your tickets from any device. Perfect experience on desktop, tablet, and mobile devices.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Easy to Use</h3>
+                    <p class="feature-description">No learning curve required. Get started in minutes with our user-friendly interface and intuitive design.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">💼</div>
+                    <h3 class="feature-title">Professional Tools</h3>
+                    <p class="feature-description">Powerful features designed for teams of all sizes. From solo users to large organizations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# CTA Section #}
+    <section class="cta-section">
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Get Started?</h2>
+                <p class="cta-description">
+                    Join thousands of users who are already managing their tickets efficiently
+                </p>
+                <a href="{{ path('signup') }}" class="btn-cta-large">
+                    Create Free Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {# Footer #}
+    <footer class="landing-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 TicketFlow. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+{% endblock %}
+
+{% block styles %}
+{{ parent() }}
+<style>
+/* Landing Page Styles */
+.landing-wrapper {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.landing-nav {
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-logo {
+    width: 80px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-login {
+    padding: 0.6rem 1.5rem;
+    border: 2px solid #3498db;
+    background: transparent;
+    color: #3498db;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-login:hover {
+    background: #3498db;
+    color: white;
+}
+
+.btn-get-started {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-get-started:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    color: white;
+}
+
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 6rem 2rem 8rem;
+    overflow: hidden;
+}
+
+.decorative-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -50px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 50px;
+    left: -50px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.hero-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    color: white;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0.95;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary-large, .btn-secondary-large, .btn-cta-large {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary-large {
+    padding: 1rem 2.5rem;
+    border: none;
+    background: white;
+    color: #667eea;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary-large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    color: #667eea;
+}
+
+.btn-secondary-large {
+    padding: 1rem 2.5rem;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-large:hover {
+    background: white;
+    color: #667eea;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: float 5s ease-in-out infinite;
+}
+
+.wave-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+}
+
+.wave-container svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 120px;
+}
+
+.features-section {
+    padding: 6rem 2rem;
+    background: #f8f9fa;
+}
+
+.features-container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    text-align: center;
+    color: #7f8c8d;
+    margin-bottom: 4rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-box {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.feature-description {
+    color: #7f8c8d;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.cta-section {
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.cta-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cta-content {
+    color: white;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.cta-description {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.95;
+}
+
+.btn-cta-large {
+    padding: 1.2rem 3rem;
+    border: none;
+    background: white;
+    color: #667eea;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cta-large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    color: #667eea;
+}
+
+.landing-footer {
+    background: #2c3e50;
+    color: white;
+    padding: 3rem 2rem 1.5rem;
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid #34495e;
+    text-align: center;
+    color: #bdc3c7;
+}
+
+@media (max-width: 768px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 2rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .circle-1, .circle-2 {
+        display: none;
+    }
+}
+</style>
+{% endblock %}
